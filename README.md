@@ -12,8 +12,6 @@ go build -o dimmer .
 
 To use this tool without sudo, you need to configure udev rules to allow your user to write to brightness control files.
 
-### Option 1: Udev Rules (Recommended)
-
 1. Create a udev rule file:
 ```bash
 sudo tee /etc/udev/rules.d/90-backlight.rules << EOF
@@ -40,4 +38,15 @@ sudo udevadm trigger
 ```bash
 ./dimmer up    # Increase brightness by 10%
 ./dimmer down  # Decrease brightness by 10%
+```
+
+## Setting up for Hyprland
+```bash
+sudo ln -s $PWD/dimmer /usr/local/bin/dimmer
+```
+
+### hyprland.conf
+```conf
+bindel = ,XF86MonBrightnessUp, exec, dimmer up
+bindel = ,XF86MonBrightnessDown, exec, dimmer down
 ```
